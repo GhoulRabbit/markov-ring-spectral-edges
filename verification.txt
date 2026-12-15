@@ -1,0 +1,18 @@
+Exact gauge rows 75
+Exact two-edge eliminations 96
+Incorrect twist, holding coefficient and mass correction detected
+Five-state fast boundary at F = log(3), epsilon = 1e-6
+  clockwise probabilities 0.9999990849344600881 0.20000086795069384411 6.3397239397095087185e-6 0.99999926794372126737 1.2679514507730805627e-6
+  delta and y 1.0000009282041212917e-6 2.6794972833064377748e-7
+Fast inverse constructions 72 at 125 decimal digits
+  max scaled cubic remainder 1.56250562
+  max row sum error 1.47727658e-125
+  max affinity error 4.72728505e-125
+  max scaled determinant residual 1.16790335e-111
+Holding families at two scales 18 at 95 decimal digits
+  max relative derivative error at 1e-12 1.54814536e-7
+Slow rings 108 at 75 decimal digits
+  max scaled original determinant residual 3.51777701e-57
+  max normalized quadratic error 7.19849999e-8
+  max relative equal-split penalty error 7.29426933e-8
+PASS

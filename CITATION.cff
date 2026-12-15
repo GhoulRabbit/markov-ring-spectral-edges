@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Please cite this preprint."
+type: generic
+title: "The spectral edges of a driven Markov ring"
+authors:
+  - family-names: Nie
+    given-names: Zirun
+    affiliation: "Qiuzhen College, Tsinghua University"
+version: "1.0"
+date-released: "2026-12-16"
+url: "https://ghoulrabbit.github.io/markov-ring-spectral-edges/"
+repository-code: "https://github.com/GhoulRabbit/markov-ring-spectral-edges"

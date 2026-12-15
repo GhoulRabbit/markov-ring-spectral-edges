@@ -1,0 +1,1380 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math}
+\usepackage{microtype,needspace}
+\usepackage[hidelinks,unicode]{hyperref}
+\setmainfont{Times New Roman}
+\setmathfont{texgyretermes-math.otf}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=5000
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\eps}{\varepsilon}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\hypersetup{pdftitle={The spectral edges of a driven Markov ring},pdfauthor={Zirun Nie}}
+\begin{document}
+\begin{center}
+{\fontsize{19bp}{23bp}\selectfont\bfseries The spectral edges of a driven Markov ring\par}
+\vspace{5pt}{\large Zirun Nie\par}
+Qiuzhen College, Tsinghua University\par
+16 December 2026 \quad Version 1.0
+\end{center}
+
+\noindent\textbf{Abstract.}
+We determine which decay rates and oscillation frequencies occur near both
+ends of the spectrum of a bidirectional Markov ring with fixed cycle affinity.
+Measure rates in units of the largest escape rate. At distance \(\delta\)
+from either end, the attainable frequencies form a closed interval with
+analytic upper boundary \(K\delta+cK(1+K^2)\delta^2+O(\delta^3)\).
+Here \(K\) is the known tangent slope at that end. At the fast end, for
+\(n=2m+e\ge5\) and \(e\in\{0,1\}\), we find \(c=1/2+e/m\).
+All extremizers have equal escape rates. Varying the critical values of a
+periodic Jacobi discriminant gives the exact boundary and realizes the
+whole interval. At the slow end, for \(n\ge4\), we find \(c=1/(n-1)\).
+The extremizer is unique up to cyclic relabeling and orientation. Exactly
+one state has maximal escape rate, and its two incident edges share
+their stationary affinity equally. Both tangent estimates are uniform in
+the driving strength.
+
+\section{Two limits of the relaxation spectrum}
+
+Take five states on a ring. The rate of leaving any state is at most \(r\).
+A generator eigenvalue \(-\Gamma+\ii\omega\) describes an exponential factor
+with decay rate \(\Gamma\) and angular frequency \(\omega\). Stochasticity
+gives \(\Gamma\le2r\). How large can \(|\omega|\) be when \(\Gamma\) almost
+reaches \(2r\)?
+
+Two strongly coupled pairs control the answer to first order. Each pair
+can carry a mode whose sign flips at every step of a discrete-time chain.
+Around an odd ring these sign changes leave a minus sign in the equation for
+the pair amplitudes. This sign allows two pairs to oscillate. On four states
+the end condition is periodic, and the possible oscillation disappears near
+\(2r\). On five states the unpaired site presents a further difficulty.
+It can lie between two pairs or join one of them on a faster time scale.
+To compute the curvature we must optimize over both possibilities, even
+when the rates separating them vary with \(\Gamma\).
+
+At the opposite end, a five-state ring can have four slow states and
+one state with escape rate \(r\). Eliminating the fastest state in the
+zero-frequency limit combines its two incident edges into a single
+edge. The same four-state limit thus arises from many different
+five-state rings. Keeping the frequency in the elimination formula
+distinguishes these rings. The linear term in the frequency bound fixes
+the effective ring, but the optimal division of the two incident
+affinities first appears in the cubic term.
+
+\subsection{Rates and normalization}
+Let \(Q\) be a continuous-time row generator on a cycle of \(n\) states.
+Its only off-diagonal entries are \(Q_{i,i+1}=k_i^+>0\) and
+\(Q_{i,i-1}=k_i^->0\), with cyclic indices. Put
+\[
+ r=\max_i(k_i^++k_i^-),\qquad
+ P=I+Q/r,\qquad F=\left|\log\prod_i k_i^+/k_i^-\right|.
+\]
+We orient the ring so that the logarithm is positive. Throughout, \(0<F<\infty\).
+Under local detailed balance the affinity \(F\) is the entropy transferred to
+the environment in a forward circuit, in units of \(k_{\rm B}\).
+At \(F=0\) detailed balance gives a real spectrum.
+Taking the conjugate with nonpositive imaginary part, we write
+\[
+ z=1+\lambda(Q)/r=-1+\delta-\ii y,\qquad
+ \delta=2-\Gamma/r,\qquad y=|\omega|/r .
+\]
+The quantities \(\delta,y,F\) are dimensionless. The matrix \(P\) is stochastic
+and has at least one zero diagonal entry. Conversely, every such matrix with
+positive rates in both directions on the ring and no other off-diagonal
+entries arises in this way. Denote the union of their spectra at affinity \(F\)
+by \(\mathcal R_n(F)\), including both conjugates.
+
+For \(n\ge5\) define
+\begin{equation}\label{defs}
+\begin{aligned}
+ &n=2m+e,\quad e\in\{0,1\},\quad \ell=2-e,\quad
+ \theta=\ell\pi/m,\quad H=1-\cos\theta,\\
+ &\alpha=F/(2m),\quad C=\cosh(m\alpha),\quad
+ D=H\coth\alpha,\quad K=\frac{\sin\theta}{D}
+      =\tanh\alpha\cot(\theta/2).
+\end{aligned}
+\end{equation}
+
+\begin{theorem}\label{edge}
+For each \(n\ge5\) and fixed \(F>0\) there are \(\delta_0>0\) and a real
+analytic function \(Y\) near zero such that whenever \(0<\delta<\delta_0\),
+\begin{equation}\label{region}
+ -1+\delta+\ii y\in\mathcal R_n(F)
+ \quad\Longleftrightarrow\quad |y|\le Y(\delta).
+\end{equation}
+Every point in this interval is attained with all escape rates equal to \(r\).
+Every ring attaining either endpoint has this property. The boundary satisfies
+\begin{equation}\label{curve}
+ Y(\delta)=K\delta+
+   \left(\frac12+\frac{e}{m}\right)K(1+K^2)\delta^2+O(\delta^3).
+\end{equation}
+For even \(n\), it is the small solution of
+\begin{equation}\label{even}
+ 2(1-\delta)Y=K(2\delta-\delta^2+Y^2).
+\end{equation}
+For both parities the following polynomial prescription gives the exact boundary.
+\end{theorem}
+
+Write \(T_m(\cos u)=\cos(mu)\) for the Chebyshev polynomial. Starting at
+\[
+ V_0(s)=T_m\big(\cosh\alpha\,(1-Hs)\big),
+\]
+continue \(V_0\) to the unique nearby function
+\begin{equation}\label{prescription}
+ V_\eps(s)=(1-2\eps s)^{e/2}B_\eps(s),\qquad \deg B_\eps\le m,
+\end{equation}
+with value \(C\) and derivative \(-mD\sinh(m\alpha)\) at zero and with the
+same \(m-1\) successive critical values \((-1)^j\) as \(V_0\) at the
+continuations of its critical points. All square roots use the branch near
+one. Continue the simple solution \(s(0)=1-\ii K\) of
+\(V_\eps(s)=(-1)^e C\). Then
+\begin{equation}\label{param}
+ \delta-\ii Y(\delta)=1-\sqrt{1-2\eps s(\eps)},\qquad \eps>0 .
+\end{equation}
+The real part has derivative one at \(\eps=0\).
+On five states, \(K=\tanh(F/4)\) and the quadratic coefficient is \(K(1+K^2)\).
+In physical units the leading bound reads
+\(|\omega|\le K(2r-\Gamma)+O((2r-\Gamma)^2/r)\).
+The frequency-to-decay ratio tends to zero here.
+
+At the slow end set \(\delta=\Gamma/r\). Theorem~\ref{thm:slow-end}
+gives the corresponding exact sections for \(n\ge4\), with slope
+\(K_+=\tanh(F/[2(n-1)])\cot(\pi/(n-1))\) and quadratic coefficient
+\(K_+(1+K_+^2)/(n-1)\). In physical units the maximal ratio
+\(|\omega|/\Gamma\) approaches \(K_+\).
+
+\subsection{Earlier spectral bounds}
+Xu, Kolchinsky, Delvenne and Ito \cite[Supplement, Eq.~(S3)]{xu} proposed an
+affine spectral region for general rate matrices. A necessary consequence on
+rings would put \(\Re z+\ii\Im z/\beta\) in the classical Karpelevich region
+for \(n\)-state stochastic matrices, where \(\beta=\tanh(F/(2n))\).
+The single-ring classification in \cite{parity} establishes this inclusion
+for even rings and three states and disproves it for odd \(n\ge5\).
+Its construction with tightly coupled pairs gives the lower bound in
+\cite[Proposition~7]{parity}. Sections 7.2 and 8.2 ask whether that construction
+is optimal near \(-1\).
+
+Herz1 \cite{herz} determined the tangent cones at both endpoints for fixed
+affinity, including the slope \(K\) at the fast edge and attainability of
+every intermediate direction. The last section of that work leaves the
+second-order curvature open. He \cite{he} also established the odd-ring
+slope, gave a general feasibility test in terms of path spectral data and
+computed explicit sections in dimension three. Theorems~\ref{edge}
+and~\ref{thm:slow-end} answer the curvature question and determine the
+full vertical intervals at each sufficiently small fixed distance from
+either endpoint.
+
+\begin{theorem}\label{slope}
+At fixed \(n\ge5\) the tangent formula is uniform in affinity. Namely,
+\begin{equation}\label{uniform}
+ \lim_{a\downarrow0}\sup_{0<F<\infty}
+ \left|\sup_{\substack{z\in\mathcal R_n(F)\\0<1+\Re z<a}}
+ \frac{|\Im z|}{\beta(1+\Re z)}-\frac K\beta\right|=0 .
+\end{equation}
+\end{theorem}
+
+The limiting normalized slopes as \(F\downarrow0\) and \(F\to\infty\) are
+\((n/m)\cot(\theta/2)\) and \(\cot(\theta/2)\), respectively.
+We do not require a common interval of analyticity for different affinities.
+Restricting to one-way cycles from the outset gives a different spectral
+problem, studied by Verbeken and Ginis \cite{directed}.
+
+The affinity--winding bounds of Kolchinsky, Ohga and Ito \cite{winding}
+localize eigenvalues over the full spectrum. Xu and Meng \cite{kinetic}
+also incorporate geometric means of rates. We need detailed information
+about rates that approach equality in the tangent bound.
+Section~\ref{clusters} obtains this information in stationary-current
+coordinates. In Section~\ref{remove} we show that holding strictly lowers
+the frequency relative to any candidate boundary tangent to the optimal
+direction. We then vary the critical values of a periodic Jacobi
+discriminant \cite[Section~2]{dks}. Each relevant critical value can move
+in only one direction, and all those directions lower the frequency at
+fixed decay. An inverse construction realizes the entire interval.
+At the slow end, Section~\ref{sec:slow-end} instead eliminates a state of
+maximal escape and proves that the constrained slope maximum on the
+reduced ring has a negative definite Hessian.
+
+For completeness, three and four states have a real neighborhood of the
+fast edge. For \(n=3\) a nonreal pair has real part at least \(-1/2\) by
+the trace. For \(n=4\), conjugating \(-P\) by alternating signs gives a
+matrix with nonnegative off-diagonal entries. Perron's theorem after a
+diagonal shift gives a real eigenvalue of \(P\) no larger than the real
+part of any other. The trace then forces a nonreal pair to have real part
+at least \(-1/3\). In each case a real interval adjoining \(-1\)
+is attainable. For \(n=4\), start with a ring having zero diagonal and
+the prescribed affinity, and multiply the two outgoing probabilities
+at one site by \(1-t\), placing \(t\) on the diagonal there. The simple
+eigenvalue \(-1\) moves continuously into \((-1,1)\) for small \(t>0\)
+by aperiodicity. For \(n=3\), use a zero diagonal and clockwise
+probabilities
+\[
+ 1-u,\qquad v=\frac{e^F u}{1+(e^F-1)u},\qquad \frac12 .
+\]
+The nontrivial roots satisfy
+\(z^2+z+[(1-u)v+u(1-v)]/2=0\), so one approaches \(-1\) as
+\(u\downarrow0\).
+
+\section{What a large slope forces}\label{clusters}
+
+\subsection{Current coordinates}
+Let \(\pi\) be the stationary probability vector of \(P\). The stationary
+clockwise current
+\[
+ J=\pi_iP_{i,i+1}-\pi_{i+1}P_{i+1,i}
+\]
+is constant by stationarity and positive by the choice of orientation.
+For now divide the stationary flows by \(J\), so the current becomes one.
+It will be useful later to allow a different current \(j>0\). In either case set
+\[
+ d_i=j\pi_i/J,\quad a_i=d_iP_{i,i+1},\quad b_i=d_{i+1}P_{i+1,i},
+ \quad \alpha_i=\tfrac12\log(a_i/b_i).
+\]
+Thus \(a_i-b_i=j\), \(\alpha_i>0\), and \(\sum_i\alpha_i=F/2\). Write
+\begin{equation}\label{current}
+ c_i=a_i+b_i=j\coth\alpha_i,\quad
+ h_i=a_i+b_{i-1}=\frac{c_i+c_{i-1}}2,\quad
+ v_i=2(d_i-h_i)=2d_iP_{ii}.
+\end{equation}
+At least one \(v_i\) vanishes. Conversely, these formulas construct a ring
+from the \(\alpha_i\) and arbitrary \(v_i\ge0\) of minimum zero, by dividing
+the two outgoing flows and \(v_i/2\) by \(d_i=h_i+v_i/2\).
+
+Put \(\chi=(-1)^n\) and extend a vector \(g\) by \(g_{i+n}=\chi g_i\).
+Define
+\[
+ (L_\chi g)_i=a_i(g_i-g_{i+1})+b_{i-1}(g_i-g_{i-1}).
+\]
+Writing an eigenvector of \(P\) as \(f_i=(-1)^i g_i\) gives
+\begin{equation}\label{pencil}
+ (L_\chi+\diag v)g=\lambda\diag(d)g,\qquad
+ \lambda=1+z=\delta-\ii y.
+\end{equation}
+Pairing with \(g\) and using the constant current gives
+\begin{equation}\label{energy}
+\begin{aligned}
+ \delta\sum_i d_i|g_i|^2
+ &=\tfrac12\sum_i c_i|g_{i+1}-g_i|^2+\sum_i v_i|g_i|^2,\\
+ y\sum_i d_i|g_i|^2&=j\sum_i\Im(\bar g_i g_{i+1}).
+\end{aligned}
+\end{equation}
+The sign in the closing edge is included in these sums.
+
+\subsection{A sector inequality with either end condition}
+The periodic sector bound is the thermodynamic numerical-range inequality
+of Ohga, Ito and Kolchinsky \cite{ohga}. The antiperiodic case also follows
+by doubling the ring. We give a proof that records the equality conditions
+needed below.
+
+\begin{lemma}\label{sector}
+Let \(u_{k+1}=\chi u_1\), and let \(\ell=1\) for \(\chi=-1\) and
+\(\ell=2\) for \(\chi=1\). Assume \(k>\ell\).
+If \(w_i=\coth A_i\), \(A_i>0\), \(\sum_{i=1}^k A_i=F/2\), then
+\begin{equation}\label{sectorineq}
+ \left|\sum_i\Im(\bar u_i u_{i+1})\right|
+ \le \frac{K_k}{2}\sum_i w_i|u_i-u_{i+1}|^2,\qquad
+ K_k=\tanh(F/(2k))\cot\frac{\ell\pi}{2k}.
+\end{equation}
+For positive signed area, equality requires all \(A_i\) equal and
+\(u_h=B\exp(\ii\ell\pi h/k)\) up to the addition of a constant in the
+periodic case. The bound remains true for \(w_i\ge1\) with the hyperbolic
+tangent replaced by one. For \(k\le\ell\) the area vanishes.
+\end{lemma}
+\begin{proof}
+Set \(t=1/K_k\), \(\phi_i=\arctan(t/w_i)\). Strict concavity of
+\(A\mapsto\arctan(t\tanh A)\) and Jensen's inequality give
+\(\Phi=\sum_i\phi_i\le\ell\pi/2\). For the version with \(w_i\ge1\) use
+\(\phi_i\le\arctan t\). For the signed inequality, subtract twice \(t\)
+times the area from the weighted sum of squares and divide by \(t\).
+The contribution of one edge with values \(u,v\) is
+\[
+ B_\phi(u,v)=\cot\phi\,(|u|^2+|v|^2)
+             -2\csc\phi\,\Re(e^{-\ii\phi}\bar u v).
+\]
+For \(\phi,\psi>0\) with \(\phi+\psi<\pi\), minimizing
+\(B_\phi(u,w)+B_\psi(w,v)\) over \(w\) gives \(B_{\phi+\psi}(u,v)\).
+Indeed the coefficient of \(|w|^2\) is
+\(\sin(\phi+\psi)/(\sin\phi\sin\psi)>0\), and completing the square
+gives the formula. If \(\Phi<\pi\) the entire sum is therefore at least
+\[
+ B_\Phi(u_1,\chi u_1)=2(1-\chi)\cot\Phi\,|u_1|^2\ge0 .
+\]
+At \(\Phi=\pi\) take a limit from smaller \(t\). Conjugation reverses
+the sign of the area.
+
+When \(\Phi<\ell\pi/2\), a small increase of \(t\) still works, so positive
+area precludes equality. Equality in the finite-affinity bound forces all
+angles equal. In this case the orthogonal modes have successive phase
+increments \(\psi\) with \(e^{\ii k\psi}=\chi\). Each nonconstant mode
+has signed ratio \(\sin\psi/[w(1-\cos\psi)]\), maximized only at
+\(\psi=\ell\pi/k\) modulo \(2\pi\). The constant mode is available only
+for \(\chi=1\). The last claim follows by inspection.
+\end{proof}
+
+For fixed \(F>0\), \(K_k\) is strictly increasing for \(k>\ell\).
+Indeed \(\tanh x/x\) and \(x\cot x\) are strictly decreasing on their
+respective positive ranges here. This observation will turn a count of
+clusters into a sharp bound.
+
+\subsection{The limiting ring}
+We work first at fixed \(F\) with \(j=1\). Consider a sequence
+\(\delta\downarrow0\) with \(y/\delta\) bounded below by a positive
+constant. Normalize \(\max_i|g_i|=1\). The energy on the right of the
+first line of \eqref{energy} is bounded above by the second line divided
+by the slope. It is also bounded below away from zero. In the
+antiperiodic case use a path from a maximum to its negative and
+Cauchy--Schwarz. In the periodic case \(0\) belongs to the convex hull
+of the \(g_i\). Indeed the real matrix
+\(-\diag(d)^{-1}(L_1+\diag v)\) has a strictly positive left eigenvector
+at its spectral abscissa by Perron's theorem after a shift. This vector
+annihilates \(g\) because the eigenvalue of \(g\) is nonreal. Hence a
+path starting at a maximum has a displacement of at least one. The
+lower bound follows since \(c_i\ge1\). In particular \(y/\delta\) is
+bounded. Pass to a subsequence on which
+\[
+ y/\delta\longrightarrow s>0,\qquad g_i\longrightarrow u_i,
+\]
+and on which the nonnegative coefficients \(c_i,v_i,\delta d_i\) have
+limits in \([0,\infty]\).
+
+Call an edge strong if \(c_i\to\infty\). At least one edge has finite
+limit since \(\sum\alpha_i=F/2\). Put the closing sign on such an edge.
+On a connected component of strong edges the limit \(u\) is constant
+by \eqref{energy}. Call each such component containing at least two
+vertices a cluster. Keep the other vertices as singletons.
+
+On any group \(G\) with nonzero limiting value, both
+\[
+ M_G=\lim\delta\sum_{i\in G}d_i,\qquad V_G=\lim\sum_{i\in G}v_i
+\]
+are finite by the energy bound. A singleton of nonzero value has
+\(M_G=0\). Sum \eqref{pencil} over the group. Each internal edge
+contributes only \(j(g_i-g_{i+1})\to0\). Thus on the cycle of groups
+we have
+\begin{equation}\label{collapsed}
+ (L_\chi^{\rm fin}u)_G+V_Gu_G=(1-\ii s)M_Gu_G
+\end{equation}
+at every nonzero group, using the limiting finite edge rates.
+
+In fact no group value is zero. Otherwise a maximal segment of nonzero
+groups has zero boundary values. Remove the closing sign along this
+path by changing signs of coordinates. Its two directed rates on each
+internal edge can be balanced by positive diagonal weights, chosen
+successively from one endpoint. The weighted quadratic form on the
+left is a sum of squared differences with positive coefficients, positive
+boundary penalties and nonnegative potentials. It is strictly positive.
+The right side is \(1-\ii s\) times a nonnegative real number, a contradiction
+even if all masses on the segment vanish. This step avoids any assumption
+that masses at initially discarded zeros were bounded.
+
+There is a cluster. Otherwise \eqref{collapsed} has zero right side
+and its real energy forces an antiperiodic zero or a periodic constant,
+both excluded. Eliminate the singletons between successive clusters.
+For a vertex with incoming forward edge \(a_1,b_1\), outgoing forward
+edge \(a_2,b_2\) and potential \(v\), the new forward and backward
+rates and the extra endpoint potentials are
+\begin{equation}\label{eliminate}
+ \frac{a_1a_2}{b_1+a_2+v},\qquad
+ \frac{b_1b_2}{b_1+a_2+v},\qquad
+ \frac{a_1 v}{b_1+a_2+v},\qquad
+ \frac{b_2 v}{b_1+a_2+v}.
+\end{equation}
+These follow by inserting \(u_{\rm mid}=(b_1u_{\rm left}+a_2u_{\rm right})/
+(b_1+a_2+v)\), moving any closing sign to the new edge.
+Ratios of the directed rates multiply. A positive potential leaves a
+positive potential at a surviving endpoint. When all potentials vanish,
+the current is preserved and the new half-affinity is the sum of the old
+ones.
+
+Let \(k\le m\) be the number of clusters. Some cluster mass is positive,
+as follows from \eqref{collapsed} and the same energy argument.
+A single cluster gives a real scalar pencil. For \(k\ge2\) regard the
+new oriented links as a ring, retaining both links if \(k=2\).
+Take positive stationary weights for the resulting untwisted rates with
+the potentials omitted. Their current is positive and the sum of their
+half-affinities is \(F/2\), since the removed strong edges had vanishing
+half-affinities. Multiply the equations by these weights and pair with
+the cluster values. As in \eqref{energy}, the potential contributes
+only nonnegative real energy. Lemma~\ref{sector} yields
+\[
+ k>\ell,\qquad s\le K_k\le K .
+\]
+
+\begin{proposition}\label{rigidity}
+For any sequence with \(y/\delta\to K\), after taking a subsequence,
+there are exactly \(m\) clusters. All \(v_i\to0\). Each gap between
+clusters has limiting half-affinity \(\alpha\). On every cluster
+\(M_G=D\), and its limiting value, after a common rescaling, is
+\(\exp(\ii j\theta)\) on cluster \(j=0,\ldots,m-1\) in cyclic order.
+\end{proposition}
+\begin{proof}
+Equality forces \(k=m\), zero reduced potentials and equality in
+Lemma~\ref{sector}. Since each cluster value is nonzero, \eqref{eliminate}
+forces every original potential to tend to zero. The reduction now
+preserves current one, so the stationary weights can be taken constant.
+The limiting rates on each link are \(a=(\coth\alpha+1)/2\),
+\(b=(\coth\alpha-1)/2\). For \(E_j=\exp(\ii j\theta)\), the eigenvalue
+of the corresponding difference operator is
+\[
+ a(1-e^{\ii\theta})+b(1-e^{-\ii\theta})
+   =D-\ii\sin\theta=D(1-\ii K).
+\]
+In the antiperiodic case the values are \(B E_j\), giving \(M_G=D\).
+In the periodic case they are \(A+B E_j\) with \(B\ne0\).
+The equation \(M_j(A/E_j+B)=DB\) forces every \(M_j>0\)
+and \(A=0\), since \(m\ge3\) and \(A/(BE_j)\) must be real for every
+\(j\). This proves the assertion.
+\end{proof}
+
+For even \(n\) each cluster is a pair. For odd \(n\) there is either one
+singleton or one cluster of size three. The argument placed no restriction
+on the ratio of the two diverging conductances in a three-state cluster.
+
+\section{Why the boundary has equal escape rates}\label{remove}
+
+We first record spectral convergence along the sequences in
+Proposition~\ref{rigidity}. Use \(t\in[0,1]\) to replace \(v_i\) by
+\(tv_i\), keeping the edge flows fixed. This replaces \(d_i\) by
+\(d_i(t)=h_i+tv_i/2\). The resulting rings all have the same affinity
+and at least one zero diagonal entry. Denote by \(\delta_*\) the
+original value of \(\delta\) in the sequence. For either sign \(\xi\)
+consider the pencil
+\begin{equation}\label{schur}
+ L_\xi+t\diag v-\zeta\delta_*\diag d(t).
+\end{equation}
+Here \(\xi=\chi\) describes the fast endpoint, whereas \(\xi=1\)
+and \(t=0\) will describe the opposite endpoint.
+
+\begin{lemma}\label{convergence}
+On bounded sets of \(\zeta\), after the elimination of internal
+differences and any singleton, the pencils \eqref{schur} converge
+uniformly in \(t\) to
+\[
+ A_\xi-\zeta D I_m,\qquad
+ (A_\xi u)_j=a(u_j-u_{j+1})+b(u_j-u_{j-1}),\quad u_{j+m}=\xi u_j,
+\]
+with \(a,b\) as in Proposition~\ref{rigidity}. Here each row for a
+cluster is the sum of its original rows. Each limiting eigenvalue
+is simple. Its nearby scaled root and the associated left and right
+vectors converge uniformly in \(t\), after normalization and harmonic
+extension to any singleton.
+\end{lemma}
+\begin{proof}
+Split off the orthogonal complement of vectors constant on each
+cluster. On this complement the symmetric part from the strong edges
+is bounded below by a positive constant times their smallest \(c_i\).
+Indeed it is the sum of path energies with zero average on each path.
+This part vanishes on the constant subspace and has no cross terms.
+All remaining terms are bounded, including the current terms, since
+\(a_i-b_i=1\), and the diagonal terms by Proposition~\ref{rigidity}.
+Thus the inverse of the complementary block tends uniformly to zero,
+and the correction in the Schur complement tends to zero. Using group
+indicators as basis and test vectors on the constant subspace gives
+the row sums in \eqref{collapsed}. The singleton, if present, has
+limiting diagonal \(h>0\) and vanishing scaled mass, so \eqref{eliminate}
+applies in the limit.
+
+The limiting roots are
+\[
+ \frac{\coth\alpha(1-\cos\psi)-\ii\sin\psi}{D},
+ \qquad e^{\ii m\psi}=\xi .
+\]
+They are distinct. On disjoint small circles around them, convergence
+of the reduced determinant and Rouché's theorem give one simple zero
+per circle, uniformly in \(t\). A nonzero minor of order \(m-1\)
+at each limiting root gives the asserted convergence of normalized
+vectors by solving linear systems and reversing the eliminations.
+The transpose gives the left vectors.
+\end{proof}
+
+\begin{proposition}\label{holding}
+Let \(f\) be real \(C^1\) near zero with \(f(0)=0\), \(f'(0)=K\).
+If \(y\le f(\delta)\) for all sufficiently small positive \(\delta\)
+on rings with \(P_{ii}=0\) for every \(i\), then the same bound holds
+for all rings near the fast endpoint. Equality there requires
+\(P_{ii}=0\) for every \(i\).
+\end{proposition}
+\begin{proof}
+Otherwise there is a sequence with at least one \(v_i>0\) and
+\(y\ge f(\delta)\). The preceding sector argument forces
+\(y/\delta\to K\). Follow the branch of Lemma~\ref{convergence}
+with \(\xi=\chi\) and \(\zeta\to1-\ii K\). Write
+\(\lambda(t)=\delta_*\zeta(t)\) and use right and transpose-left
+vectors \(g,l\), normalized to tend on the clusters to \(E_j,\bar E_j\).
+Differentiating the simple eigenvalue gives
+\begin{equation}\label{holdingder}
+ \lambda'(t)=(1-\lambda(t)/2)
+       \frac{\sum_i v_i l_i g_i}{\sum_i d_i(t)l_i g_i}.
+\end{equation}
+The denominator times \(\delta_*\) tends uniformly to \(mD\).
+On each cluster \(l_i g_i\to1\).
+
+If there is a singleton, denote the limiting edges next to it by
+\(a_1,b_1\) and \(a_2,b_2\), and put \(h=b_1+a_2=a_1+b_2\).
+Using \(u=e^{\ii\theta}\), the limiting product there is
+\[
+ \frac{(a_1+b_2/u)(b_1+a_2u)}{h^2}
+ =1-\frac{a(1-u)+b(1-1/u)}h
+ =1-\frac{D(1-\ii K)}h .
+\]
+A closing sign is already included in the ratio \(u\) of consecutive
+extended cluster values. The real linear functional
+\(w\mapsto-\Im w-K\Re w\) has the same value \(-K\) on both possible
+limits of \(l_i g_i\). Consequently \eqref{holdingder} implies
+\[
+ \frac{\mathrm d}{\mathrm d t}
+ \big[-\Im\lambda(t)-f(\Re\lambda(t))\big]
+ =\frac{\delta_*}{mD}\big(-K+o(1)\big)\sum_i v_i<0
+\]
+uniformly in \(t\). The relative estimate holds even when \(\sum v_i\)
+is very small because every summand has the same limiting sign and
+coefficient. At \(t=0\) all diagonal entries of \(P\) vanish and
+\(\Re\lambda(0)\sim\delta_*\). The assumed upper bound there yields a
+strict bound at \(t=1\), a contradiction.
+\end{proof}
+
+\section{The discriminant of a ring with equal escape rates}\label{jacobi}
+
+We will use both directions of the relation between ring rates and
+real polynomials. These are elementary instances of periodic Jacobi
+theory \cite{dks}. The path reconstruction below is related to the
+feasibility test of He \cite{he}. Here we choose its nodes and weights
+directly from the critical values.
+
+For \(P_{ii}=0\) put \(w_i=\sqrt{P_{i,i+1}P_{i+1,i}}\),
+\(W=\prod_i w_i\). For any nonzero complex \(t\), let \(J(t)\) be the
+symmetric weighted cycle with off-diagonals \(w_i\), except that the
+forward closing entry is \(tw_n\) and its reverse is \(t^{-1}w_n\).
+Expanding the determinant gives a real polynomial \(U\) satisfying
+\begin{equation}\label{disc}
+ \det(xI-J(t))=W[2U(x)-t-t^{-1}].
+\end{equation}
+Only the two oriented tours involve \(t\). All remaining terms use
+fixed points and disjoint transpositions, so \(U(-x)=(-1)^nU(x)\)
+and its leading coefficient is \(1/(2W)\). A diagonal similarity
+makes \(P\) equal to \(J(\exp(F/2))\), by symmetrizing the first
+\(n-1\) edges. In particular \(U(1)=C\).
+
+\begin{lemma}\label{direct}
+The polynomial \(U\) has \(n-1\) simple real critical points.
+Its successive maxima are at least \(1\), and its minima at most
+\(-1\). In the current-one normalization,
+\begin{equation}\label{derdisc}
+ U'(1)=\sinh(F/2)\sum_i d_i .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For \(t=e^{\ii u}\), \(0<u<\pi\), the matrix \(J(t)\) is Hermitian
+with simple eigenvalues. Indeed extending a solution by
+\(f_{i+n}=t f_i\) gives a second-order real recurrence with periodic
+coefficients. Two independent solutions would make its real two-by-two
+period matrix equal to \(tI\), which is impossible. Thus \(U(x)=b\)
+has \(n\) distinct real roots for every \(-1<b<1\). Rolle's theorem
+at \(b=0\) and variation of \(b\) give the critical point assertions.
+
+Multiply \(P_{n1}\) by \(e^\tau\) and \(P_{1n}\) by \(e^{-\tau}\),
+leaving all other entries unchanged. Its simple Perron root \(\mu(\tau)\)
+satisfies \(U(\mu(\tau))=\cosh(F/2+\tau)\). At zero the left and
+right vectors are \(\pi,\mathbf1\), so \(\mu'(0)=J=1/\sum_i d_i\).
+Differentiation proves \eqref{derdisc}.
+\end{proof}
+
+\begin{lemma}\label{inverse}
+Conversely let \(U\) have degree \(n\), positive leading coefficient
+\(\kappa\), parity \((-1)^n\), \(U(1)=C\), and \(n-1\) simple real critical
+points in \((-1,1)\) with maxima at least \(1\) and minima at most \(-1\).
+It is the discriminant of a positive ring with \(P_{ii}=0\) and affinity \(F\).
+\end{lemma}
+\begin{proof}
+Put \(W=1/(2\kappa)\), \(p=U'/(n\kappa)\). For each zero \(x_j\) of \(p\)
+choose
+\[
+ A_j=-W\,\operatorname{sgn}(U(x_j))
+       \left(|U(x_j)|+\sqrt{U(x_j)^2-1}\right).
+\]
+Then \(A_j/p'(x_j)>0\), since \(p'\) is negative at a maximum and
+positive at a minimum. Set
+\[
+ a^2=\sum_j A_j/p'(x_j),\qquad
+ \rho_j=\frac{A_j}{a^2p'(x_j)},\qquad a>0.
+\]
+The probability measure of masses \(\rho_j\) at \(x_j\) is symmetric.
+Orthonormalizing the monomials with positive leading coefficients
+gives a real symmetric path matrix \(B\) for multiplication by \(x\).
+The entries outside the three central diagonals vanish by orthogonality,
+the off-diagonal entries are positive by the leading coefficients, and
+the diagonal vanishes by symmetry. Its characteristic polynomial is
+\(p\), and its spectral weights at the first vertex are \(\rho_j\)
+because the first polynomial is one.
+
+Let \(q_L,q_R\) be the characteristic polynomials obtained by deleting
+the first and last vertex, respectively. Let \(b\) be the product of the
+path edge weights. The first diagonal entry of the resolvent is
+\(q_L(x)/p(x)=\sum_j\rho_j/(x-x_j)\), so \(a^2q_L(x_j)=A_j\).
+Also \(q_L(x_j)q_R(x_j)=b^2\), since at a simple eigenvalue the adjugate
+has rank one and its corner entry is \(b\), by cofactor expansion.
+
+Connect a new vertex of diagonal zero to the two ends with weights
+\(a\) and \(d=W/(ab)\). The polynomial in \eqref{disc} before subtracting
+the two tours is \(xp(x)-a^2q_L(x)-d^2q_R(x)\). Its value at \(x_j\)
+is \(-A_j-W^2/A_j=2WU(x_j)\). Its difference from \(2WU(x)\)
+has degree at most \(n-2\) by parity and the leading coefficient.
+The \(n-1\) values therefore prove polynomial equality.
+
+Insert the twist \(t=\exp(F/2)\). The matrix has eigenvalue one,
+and \(U\) is strictly increasing on \([1,\infty)\), so its Perron
+root is one. Conjugating by the diagonal matrix of a positive right
+Perron vector gives a stochastic matrix with the required support,
+affinity and discriminant.
+\end{proof}
+
+\section{Optimization at fixed decay}\label{opt}
+
+\subsection{The limiting polynomial}
+Consider any sequence of rings with zero diagonal, fixed \(F\) and
+\(y/\delta\to K\). Define
+\begin{equation}\label{scale}
+ \eps=\frac{mD}{\sum_i d_i},\qquad
+ V(s)=U\big(\sqrt{1-2\eps s}\big)=(1-2\eps s)^{e/2}B(s).
+\end{equation}
+By parity \(B\) is a polynomial of degree \(m\).
+Proposition~\ref{rigidity} gives \(\eps/\delta\to1\), and
+Lemma~\ref{direct} fixes \(V(0)=C\) and \(V'(0)=-mD\sinh(m\alpha)\).
+
+\begin{lemma}\label{limit}
+The coefficients of \(B\) converge to those of \(V_0\) in
+\eqref{prescription}. The root of \(V(s)=(-1)^e C\) corresponding to
+the given fast mode tends to \(s_*=1-\ii K\).
+\end{lemma}
+\begin{proof}
+Look first at the other end of the spectrum. Since \(P\) has zero
+diagonal, \(I-P=\diag(d)^{-1}L_1\). Lemma~\ref{convergence} at
+\(\xi=1\) shows that \(P\) has \(m\) eigenvalues \(x_j\) near one
+with distinct limiting values
+\[
+ \frac{1-x_j^2}{2\eps}\longrightarrow
+ u_j=\frac{\coth\alpha(1-\cos\psi_j)-\ii\sin\psi_j}{D},
+ \qquad \psi_j=2\pi j/m,\quad 0\le j<m .
+\]
+Call the quantities on the left \(s_j\), with \(s_0=0\).
+Since \(V(s_j)=C\), we know \(B(s_j)\) for \(1\le j<m\), as well as
+\(B(0),B'(0)\). These are nonsingular interpolation data in the limit.
+The limiting values are \(C\) at all \(u_j\) and the prescribed derivative
+at zero. They agree with \(V_0\), because
+\(\cosh\alpha(1-Hu_j)=\cosh(\alpha+\ii\psi_j)\).
+This proves coefficient convergence. For the original fast mode take
+\(s=(1-z^2)/(2\eps)\). Since \(z=-1+\delta-\ii y\), we have \(s\to s_*\),
+and the square root in \eqref{scale} is \(-z\). The assertion follows
+by parity.
+\end{proof}
+
+\subsection{Critical values as independent variables}
+
+For \(j=1,\ldots,m-1\), let
+\[
+ t_j=\frac{1-\cos(j\pi/m)/\cosh\alpha}{H}.
+\]
+These are distinct positive simple critical points of \(V_0\), with values
+\((-1)^j\). For \(V\) as in \eqref{scale} near \(V_0\), denote their
+continuations by \(t_j(V)\), and put
+\[
+ \xi_j=(-1)^jV(t_j(V))-1.
+\]
+Every actual ring along the sequences in Lemma~\ref{limit} satisfies
+\(\xi_j\ge0\), by Lemma~\ref{direct} and the change of variable with
+nonzero derivative near \(t_j\).
+
+Fixing \(V(0),V'(0)\) leaves \(m-1\) coefficients of \(B\).
+At \(\eps=0\), the differential of the map to the critical values
+evaluates polynomials of degree at most \(m\) vanishing twice at zero
+at the \(m-1\) points \(t_j\), with alternating signs. The changes of
+the critical points contribute zero. This linear map is invertible by
+counting roots. The analytic implicit function theorem therefore gives
+\(B=B_{\eps,\xi}\) near \((0,0)\), including the choice \(\xi=0\)
+in \eqref{prescription}.
+
+The root \(s_*\) of \(V_0(s)=(-1)^e C\) is simple, since
+\(\cosh\alpha(1-Hs_*)=\cosh(\alpha+\ii\theta)\) and
+\(\sinh(m\alpha+\ii m\theta)\ne0\). Write \(s=s(\eps,\xi)\) for
+its analytic continuation. Define
+\[
+ w=1-\sqrt{1-2\eps s(\eps,\xi)},\qquad
+ \delta=\Re w,\qquad y=-\Im w .
+\]
+As \(w/\eps\) extends analytically with value \(s_*\) at \((0,0)\),
+we can solve for \(\eps\) as a function of \((\delta,\xi)\). The
+ratio \(y/\delta\) also extends real analytically, with value
+\(-\Im s(0,\xi)/\Re s(0,\xi)\) at \(\delta=0\).
+
+\begin{lemma}\label{strict}
+At fixed sufficiently small \(\delta>0\), the ratio \(y/\delta\)
+strictly decreases with each \(\xi_j\) near the origin.
+\end{lemma}
+\begin{proof}
+The interpolation just used gives, at \((\eps,\xi)=(0,0)\),
+\[
+ \partial_{\xi_j} V(s)=
+ \frac{(-1)^j s^2V_0'(s)}{t_j^2(s-t_j)V_0''(t_j)},\qquad
+ \partial_{\xi_j}s=
+ \frac{(-1)^{j+1}}{t_j^2V_0''(t_j)}
+       \frac{s_*^2}{s_*-t_j}.
+\]
+The real prefactor in the second formula is positive.
+For a change \(v\) in \(s_*\) the change in the ratio at \(\delta=0\)
+is \(-\Im v-K\Re v=-(1+K^2)\Im(v/s_*)\).
+Since \(\Im(s_* /(s_*-t_j))=Kt_j/|s_*-t_j|^2>0\), the derivative
+is strictly negative. Continuity gives the assertion on a common
+neighborhood.
+\end{proof}
+
+Let \(Y(\delta)\) be the function in \eqref{param}, corresponding to
+\(\xi=0\). Any sequence of zero-diagonal rings violating the asserted
+upper bound as \(\delta\downarrow0\) would have \(y/\delta\to K\)
+by the sector argument. Lemma~\ref{limit} would put its polynomials
+in the above neighborhood with \(\xi\ge0\), contrary to
+Lemma~\ref{strict}. Proposition~\ref{holding} now gives the upper
+bound for all rings and the equality condition on escape rates.
+
+\subsection{Curvature and the even case}
+On the branch \(\xi=0\), the derivative
+\(\dot V=\partial_\eps V_\eps|_{\eps=0}\) vanishes twice at zero and
+at every \(t_j\). Its degree is at most \(m+1\).
+By \eqref{prescription} the coefficient of \(s^{m+1}\) is \(-e\)
+times the leading coefficient of \(V_0\). Thus
+\[
+ \dot V(s)=-\frac{e}{m}s^2 V_0'(s),\qquad
+ s'(0)=\frac{e}{m}s_*^2.
+\]
+It follows that
+\[
+ \delta-\ii Y(\delta)=\eps s_*+
+    \eps^2\left(\tfrac12+e/m\right)s_*^2+O(\eps^3).
+\]
+Eliminating \(\eps\) gives \eqref{curve}. For even \(n\),
+\(V_\eps=V_0\) by uniqueness, so \(s(\eps)=s_*\).
+Squaring \eqref{param} gives \eqref{even} exactly.
+
+\section{Filling the vertical interval}\label{fill}
+
+We now construct rings for every ordinate in \eqref{region}.
+A family with a common critical height connects the extremal pair
+to a double real root. The parameter in the construction is an auxiliary
+variable. The physical affinity stays fixed.
+
+For \(0\le\nu\le\alpha\) put
+\[
+ M_\nu=\frac{C}{\cosh(m\nu)},\qquad
+ V_{\nu,0}(s)=M_\nu T_m\big(\cosh\nu(1-Hs)\big).
+\]
+As before, take
+\[
+ V_{\nu,\eps}(s)=(1-2\eps s)^{e/2}B_{\nu,\eps}(s)
+\]
+of polynomial degree at most \(m\) in the factor \(B_{\nu,\eps}\).
+Preserve \(V_{\nu,0}(0)=C\), its derivative at zero and its \(m-1\)
+successive critical values \((-1)^jM_\nu\). The interpolation argument
+in Section~\ref{opt} applies for every \(\nu\), including zero. The
+critical points remain simple. Compactness and local uniqueness give
+a common interval of \(\eps\) and real analytic dependence locally in
+both variables. At \(\nu=\alpha\) this is exactly \eqref{prescription}.
+
+For small \(\eps>0\), consider the polynomial
+\begin{equation}\label{actual}
+ U_{\nu,\eps}(x)=x^e
+ B_{\nu,\eps}\left(\frac{1-x^2}{2\eps}\right).
+\end{equation}
+It has degree \(n\), positive leading coefficient, the right parity
+and value \(C\) at one.
+There are \(m-1\) critical points just below one and their reflections
+near minus one. Each has absolute critical value \(M_\nu\ge1\)
+and the required sign at the extremum. To check the remaining points,
+multiply \eqref{actual} by \(\eps^m\). Uniformly in \(\nu\), the
+coefficients converge to those of a positive multiple, bounded away
+from zero, of
+\[
+ x^e(x^2-1)^m .
+\]
+When \(e=0\) the remaining critical point is zero. When \(e=1\)
+the two remaining critical points converge to \(\pm1/\sqrt{2m+1}\).
+All these points are simple extrema of the limiting polynomial in
+the open interval. Their unscaled values diverge in absolute value
+with the correct signs. This accounts for all \(n-1\) critical points.
+Lemma~\ref{inverse} therefore realizes \(U_{\nu,\eps}\) by a ring
+with equal escape rates.
+
+It remains to check that the desired root moves continuously all the
+way to the real axis. At \(\eps=0\) the solution of
+\(V_{\nu,0}(s)=(-1)^e C\) of interest is
+\[
+ s_\nu=1-\ii\tanh\nu\cot(\theta/2).
+\]
+For \(\nu>0\) this is a simple root. For small \(\nu\) let \(t\)
+be the continued \(\ell\)-th critical point of \(V_{\nu,\eps}\),
+where \(\ell=2-e\le m-1\). Then
+\[
+ V_{\nu,\eps}(t+\nu u)-(-1)^e C
+ =(-1)^e(M_\nu-C)+
+       \nu^2 u^2\int_0^1(1-b)V_{\nu,\eps}''(t+b\nu u)\,\mathrm db .
+\]
+Division by \(\nu^2\) gives an analytic equation at \(\nu=0\).
+Its constant term in \(u\) is then \((-1)^{e+1}Cm^2/2\), and its
+quadratic coefficient has sign \((-1)^{e+1}\).
+The two roots are simple and purely imaginary. Taking the one with
+negative imaginary part continues the required solution
+\(s(\nu,\eps)=t+\nu u\), with a real value at \(\nu=0\).
+
+For every sufficiently small \(\delta>0\) solve
+\[
+ \Re\big(1-\sqrt{1-2\eps s(\nu,\eps)}\big)=\delta
+\]
+for \(\eps>0\). This is possible uniformly in \(\nu\) because the
+derivative at zero is \(\Re s_\nu=1\). The eigenvalue
+\(-\sqrt{1-2\eps s(\nu,\eps)}\) belongs to the realized spectrum by
+\eqref{disc} and parity. Its absolute imaginary part is continuous
+in \(\nu\), starts at zero and ends at \(Y(\delta)\).
+Conjugation gives the other half of the interval. This proves
+Theorem~\ref{edge}.
+
+\begin{corollary}\label{evenrates}
+For even \(n\ge6\), rings attaining the upper boundary sufficiently
+near the endpoint have clockwise probabilities of period two.
+\end{corollary}
+\begin{proof}
+The diagonal vanishes by Theorem~\ref{edge}. The restriction of
+\(P^2\) to the even sites is a stochastic \(m\)-ring of affinity
+\(F\), with the same product ratio as the original cycle.
+The eigenvalue \(z^2\) occurs on this restriction, since a nonzero
+eigenvalue of the bipartite matrix has a nonzero even component.
+Equation~\eqref{even} gives equality in the periodic sector inequality
+for \(I-P^2\) on the even sites. Pair the eigenvalue equation with
+the stationary weights as in \eqref{energy}, with no added potential.
+By Lemma~\ref{sector} the weighted flows are constant along the ring
+in each direction. The argument at the end of Proposition~\ref{rigidity}
+then forces the stationary masses to be equal. Hence the two directed
+probabilities of the reduced ring are constant, say \(A,B>0\).
+With \(p_i=P_{i,i+1}\) this implies
+\[
+ p_{2j}p_{2j+1}=A,\qquad
+ (1-p_{2j+1})(1-p_{2j+2})=B .
+\]
+The recurrence \(u\mapsto1-Bu/(u-A)\) for successive even probabilities
+is strictly increasing on \(u>A\). Its periodic orbit must be constant.
+\end{proof}
+
+\section{Uniformity in the driving strength}\label{unif}
+
+\begin{proof}[Proof of Theorem~\ref{slope}]
+The lower bound for the inner supremum in \eqref{uniform} follows
+from Theorem~\ref{edge} at each fixed \(F\).
+For the upper bound consider a sequence \(\delta\downarrow0\) with
+possibly varying \(F\) and with \(y/(\beta\delta)\) bounded below by a
+positive constant. Use the current \(j=\beta=\tanh(F/(2n))\) in
+\eqref{current}. Then
+\[
+ c_i=\beta\coth\alpha_i\ge
+ \frac{\tanh(F/(2n))}{\tanh(F/2)}\ge \frac1n ,
+ \qquad \min_i c_i\le1 .
+\]
+The first bound uses concavity of the hyperbolic tangent. The second
+uses \(\max\alpha_i\ge F/(2n)\). The energy argument in
+Section~\ref{clusters} thus bounds the energy above and below by
+positive constants and bounds \(y/(\beta\delta)\) above.
+Pass to convergent subsequences, taking limits in the extended
+nonnegative reals for the coefficients and \(F\). The same grouping
+gives \eqref{collapsed} at nonzero groups with
+\(s=\lim y/\delta\). A finite positive limiting affinity is handled
+by the fixed-affinity proof, since all its limiting equations persist
+after a constant change of current.
+
+\emph{Large affinity.}
+If \(F\to\infty\), then \(\beta\to1\) and \(s>0\).
+Each finite forward rate remains positive, while some reverse rates
+may vanish. To exclude a zero group, split a nonzero path at each
+one-way link. The resulting equations are block triangular. Start
+with the last block along the forward direction. Its exterior forward
+neighbor has value zero and the backward rate across the preceding
+cut vanishes, or the preceding neighbor also has value zero.
+The balanced path argument in Section~\ref{clusters} gives strictly
+positive real energy there, a contradiction. There is a cluster of
+positive mass, since otherwise the energy of the full limiting cycle
+forces a constant or zero. Elimination by \eqref{eliminate} still gives
+a positive forward rate on every link. At least one reverse rate is
+zero, since some \(\alpha_i\to\infty\). The reduced untwisted ring is
+irreducible with positive current. After stationary weighting and
+division by that current, its edge sums are at least one. The last
+version of Lemma~\ref{sector} gives
+\(s\le\cot(\ell\pi/(2k))\le\cot(\theta/2)\).
+
+\emph{Weak affinity.}
+If \(F\to0\), then \(s=0\). The limiting equations are real, so their
+imaginary eigenvalue part no longer controls the angle.
+Instead the second identity in \eqref{energy} shows that the limiting
+signed area is strictly positive. Strong edges make zero contribution
+to it. On the remaining links the two rates both tend to \(c_i/2\),
+where we now use \(c_i\) for the finite limits. Taking the imaginary
+part of each group equation after multiplication by the conjugate
+of its value shows that
+\[
+ I=c_i\Im(\bar u_i u_{i+1})
+\]
+is constant along successive remaining links. Here the indices run
+over the cycle after contraction of strong edges. At a zero group
+both incident quantities vanish, so the identity holds even without
+an equation there. Positivity of the total area gives \(I>0\)
+and excludes all zeros. Moreover
+\[
+ \sum_{\rm finite}\frac1{c_i}
+ =\lim\sum_{i=1}^n\frac{\tanh\alpha_i}{\beta}=n,
+\]
+because every \(\alpha_i\le F/2\) and \(\sum\alpha_i=F/2\).
+The limiting area is therefore \(nI\).
+
+There must be a cluster of positive mass by the real energy identity
+in the limiting equations. Eliminate the singletons as before.
+The resulting rates are symmetric. Write \(\tilde c_j/2\) for either
+rate on link \(j\), and \(U_j\) for the cluster values.
+Then
+\(\tilde c_j\Im(\bar U_j U_{j+1})=I\)
+at each elimination, by inserting the real linear
+formula for the middle value in \eqref{eliminate}. In particular
+\(k>\ell\). The phase increments \(\psi_j\) from \(U_j\) to \(U_{j+1}\),
+including the closing sign, can all be chosen in \((0,\pi)\).
+Their sum is at least \(\ell\pi\). Pairing the reduced equations with
+the cluster values gives
+\[
+\begin{aligned}
+ \lim\delta\sum_i d_i|g_i|^2
+ &=\sum_{j=1}^k M_j|U_j|^2
+   \ \ge\ \tfrac12\sum_j\tilde c_j|U_j-U_{j+1}|^2\\
+ &\ge I\sum_j\tan(\psi_j/2)
+ \ \ge\ I k\tan\frac{\ell\pi}{2k}.
+\end{aligned}
+\]
+The middle inequality uses
+\(|u-v|^2\ge2|u||v|(1-\cos\psi)\). The last is Jensen's inequality.
+Dividing the area by this bound gives
+\[
+ \lim\frac y{\beta\delta}
+ \le\frac nk\cot\frac{\ell\pi}{2k}
+ \le\frac nm\cot\frac{\theta}{2},
+\]
+as required. All limiting affinities have now been treated.
+\end{proof}
+
+\section{The boundary at the slow end}\label{sec:slow-end}
+
+The normalization by the largest escape rate singles out at least one
+state whose holding probability vanishes. Eliminating just this state
+gives a different local problem at the slow end. Its residence time
+contributes at second order to the height of the boundary. At the next
+order, the division of affinity between its incident edges matters.
+
+\begin{theorem}\label{thm:slow-end}
+Fix $n\ge4$ and $0<F<\infty$. In this section we use the local notation
+\[
+\begin{gathered}
+ m=n-1,\qquad \alpha=F/(2m),\qquad \theta=2\pi/m,\\
+ K=\tanh\alpha\cot(\theta/2),\qquad D=\coth\alpha(1-\cos\theta).
+\end{gathered}
+\]
+For all sufficiently small $\delta>0$, the attainable points
+$z=1-\delta+\ii y$ are exactly those with $|y|\le Y_+(\delta)$, where
+$Y_+$ is real analytic at zero and
+\begin{equation}\label{eq:slow-bend}
+ Y_+(\delta)=K\delta+\frac{K(1+K^2)}{m}\delta^2+O(\delta^3).
+\end{equation}
+Up to cyclic relabeling and choice of orientation, a unique normalized
+ring realizes the upper boundary. Exactly one state has normalized escape rate one.
+The two incident edges have equal stationary affinity increments.
+For $n=3$ the local set is a real interval.
+\end{theorem}
+
+\subsection{Reduction at a state of maximal escape}
+
+Take the current $j=1$ in \eqref{current}. Here $\delta=\Gamma/r$,
+and we choose the eigenvalue in the upper half-plane.
+Write $a(x)=(\coth x+1)/2$ and $b(x)=(\coth x-1)/2$.
+Recall that $a(x)-b(x)=1$. The eigenvalue equation at this end is
+\[
+ Lg=\lambda\,\diag(d_i)g,\qquad
+ \lambda=1-z=\delta(1-\ii q),\qquad q=y/\delta,
+\]
+with periodic boundary conditions, where
+$(Lg)_i=a_i(g_i-g_{i+1})+b_{i-1}(g_i-g_{i-1})$,
+$a_i=a(\alpha_i)$, $b_i=b(\alpha_i)$ and
+$d_i\ge h_i=a_i+b_{i-1}$. The equality $d_i=h_i$ holds at some state
+$f$. Denote its neighbors in cyclic order by $L_0,R_0$. Let $x,y_0$
+be the half-affinities on the two edges through $f$,
+$\eta=x+y_0$, and $w=x/\eta$. In particular
+$h_f=a(y_0)+b(x)=a(x)+b(y_0)$.
+The equation at $f$ reads
+\[
+ (1-\lambda)h_f g_f=b(x)g_{L_0}+a(y_0)g_{R_0}.
+\]
+The compressed ring has $m$ edge parameters $\symbf{\gamma}$,
+with $\eta$ replacing $x,y_0$ and sum $F/2$. Write $L_\gamma$ for
+its operator and $E_\gamma$ for the contribution of the single edge
+with parameter $\eta$. The identities
+$a(x)a(y_0)/h_f=a(\eta)$ and $b(x)b(y_0)/h_f=b(\eta)$
+give the following exact reduced equation with $s=1-\ii q$.
+\begin{equation}\label{eq:slow-pencil}
+\begin{gathered}
+ \left[L_\gamma-s M+
+ \frac{\delta s}{1-\delta s}(E_\gamma-sC)\right]g=0,\\
+ C=\delta\,\diag_{L_0,R_0}(a(x),b(y_0)),\quad
+ M=\delta\,\diag_{i\ne f}(d_i)+C .
+\end{gathered}
+\end{equation}
+Here the first diagonal has zero entries at all unlisted positions.
+For instance, the edge term in the $L_0$ equation after elimination is
+$[a(\eta)(g_{L_0}-g_{R_0})-\lambda a(x)g_{L_0}]/(1-\lambda)$.
+This also explains why the correction in \eqref{eq:slow-pencil}
+retains $C$ when the splitting ratio tends to an endpoint.
+
+\subsection{Compactness and the limiting optimum}
+
+We record the rigidity needed from the first-order problem. Suppose
+$\delta\downarrow0$ and $q$ has a positive lower bound. The periodic
+sector inequality on the original ring bounds $q$ from above.
+Normalize $\max_i|g_i|=1$ before elimination. The identities
+\[
+ \delta\sum_i d_i|g_i|^2
+ =\tfrac12\sum_i \coth(\alpha_i)|g_i-g_{i+1}|^2,\qquad
+ q\delta\sum_i d_i|g_i|^2=\sum_i\Im(\overline{g_i}g_{i+1})
+\]
+bound both energies. Pass to limits of the coordinates, $q$,
+all half-affinities and the extended nonnegative numbers $\delta d_i$,
+fixing $f$ along the subsequence. Contract every edge on which the
+half-affinity tends to zero. The limiting vector is constant on each
+contracted piece. Its values cannot all coincide, since
+$\sum_i d_i g_i=0$.
+
+At every piece with nonzero limiting value the scaled mass is finite.
+Sum the original equations over each such piece. An internal edge
+contributes $g_i-g_{i+1}$ to this sum, which tends to zero. If any
+piece has zero limiting value, the nonzero pieces form paths with
+zero end values. On each path positive row multipliers, determined
+successively by balancing the two directions on each interior edge,
+give a real symmetric positive definite Dirichlet matrix. The mass
+matrix remains nonnegative diagonal. Taking the imaginary part of the
+quadratic form first forces the mass form to vanish, then the real part
+forces the vector to vanish. Thus all limiting values are nonzero.
+All scaled masses are now bounded, and some limiting mass is positive,
+since vanishing total mass would force the vector to be constant.
+
+Eliminate zero-mass pieces at $\lambda=0$ in the limiting system,
+using the same two edge identities as above. If only one or two
+positive-mass pieces remain, the resulting periodic spectrum is real.
+Otherwise the periodic sector inequality on the remaining $k$ pieces gives
+\[
+  q_{\rm lim}\le \tanh(F/(2k))\cot(\pi/k).
+\]
+The bound $k\le m$ follows because a contraction already removes a site, and in the absence of a
+contraction $\delta d_f=\delta h_f\to0$. The bound increases strictly
+in $k\ge3$, as follows by writing it as a constant times
+$\tanh(t)/t$ times $u\cot u$ with $t=F/(2k)$ and $u=\pi/k$.
+Consequently $q_{\rm lim}\le K$. For equality one must have $k=m$,
+all effective half-affinities equal to $\alpha$, and equal limiting
+masses $D$. Indeed the periodic equality space is spanned by the
+constant vector and $u_j=e^{\ii j\theta}$. Substitution gives
+$M_j(A/u_j+B)=DB$ with $B\ne0$, which forces $A=0$ since $m\ge3$
+and all $M_j$ are positive real.
+
+There are just two possibilities at equality. With no contraction
+the sole massless point is $f$. With one contraction all remaining
+pieces have positive mass, so the contracted edge is incident to $f$.
+In the second case the corresponding entry of $C$ differs from
+$\delta d_f$ by $o(1)$ and the other entry tends to zero. In both cases
+\begin{equation}\label{eq:slow-near}
+  \symbf{\gamma}\longrightarrow\alpha\mathbf1,\qquad
+  M\longrightarrow D I,\qquad C\ \text{is bounded}.
+\end{equation}
+These conclusions allow an arbitrary hierarchy of vanishing rates.
+
+\subsection{Analytic maximization}
+
+Write $M=\tau\,\diag(\rho)$, $\sum_j \rho_j=m$ and
+$\xi=(\symbf{\gamma},\rho)$ subject to the two sum constraints.
+At $\xi_0=(\alpha\mathbf1,\mathbf1)$, $\delta=0$ the desired root
+has $(q,\tau)=(K,D)$, right vector $u$ and left row $u^*$.
+It is simple, since the Fourier eigenvalues of $L_\gamma$ are distinct
+at equal half-affinities. For real variations in $q,\tau$ the scalar
+derivative on this pair is
+$\ii mD\,dq-m(1-\ii K)\,d\tau$, an invertible real linear map to $\mathbb C$.
+The real and imaginary parts of the determinant in
+\eqref{eq:slow-pencil} therefore determine analytic functions
+$q=\mathcal Q(\xi,\delta,C)$ and $\tau=\tau(\xi,\delta,C)$.
+For $C$ in a fixed compact box the neighborhoods can be uniform, since
+at $\delta=0$ the pencil is independent of $C$. Conversely, for
+$w$ in a compact subinterval of $(0,1)$ and $\xi$ close to $\xi_0$,
+putting $d_i=(M_{ii}-C_{ii})/\delta$ realizes every such solution.
+These $d_i$ strictly exceed $h_i$ at the retained sites for small
+$\delta>0$.
+
+The maximum of $\mathcal Q_0(\xi)=\mathcal Q(\xi,0,C)$ at $\xi_0$ has negative definite
+Hessian on the constraint space. To see this first use the sharper
+periodic sector constant $k(\symbf{\gamma})$ determined near
+the uniform point by
+\[
+ \sum_j\arctan(\tanh\gamma_j/k(\symbf{\gamma}))=\pi .
+\]
+To obtain $\mathcal Q_0\le k(\symbf{\gamma})$, repeat the completion
+of squares in Lemma~\ref{sector} with $t=1/k(\symbf{\gamma})$,
+for which $\Phi=\pi$. The constrained Hessian of $k$ is negative
+definite because the summand is strictly concave in $\gamma_j>0$
+with strictly negative second derivative, and decreases in $k$.
+Any null direction of the Hessian of $\mathcal Q_0$ thus fixes
+$\symbf{\gamma}$ to first order. Along the straight line in such
+a direction take an analytic eigenvector $g$, $g(0)=u$. The form
+\[
+  K\Re(g^*L_{\alpha\mathbf1}g)+\Im(g^*L_{\alpha\mathbf1}g)
+  =(K-\mathcal Q_0)\tau\sum_j \rho_j|g_j|^2
+\]
+is nonnegative with kernel $\mathrm{span}\{\mathbf1,u\}$. Its
+quadratic term forces $\dot g=A\mathbf1+B u$. Since $\dot{\mathcal Q}_0=0$,
+differentiating the eigenvalue equation gives
+$-D A/u_j=\dot\tau+D\dot\rho_j$. The right side is real for all $j$,
+so $A=0$, and the sum constraint implies $\dot\rho=0$. This proves
+nondegeneracy.
+
+For the first perturbation set $s_0=1-\ii K$. Using
+$u^*E_\gamma u=D s_0$ at $\xi_0$ gives
+\[
+ \ii mD\,\mathcal Q_\delta-ms_0\tau_\delta+
+ s_0^2(D-\operatorname{tr}\,C)=0,\qquad
+ \mathcal Q_\delta(\xi_0,0,C)=
+ \frac{K(1+K^2)}m\left(1-\frac{\operatorname{tr}\,C}{D}\right).
+\]
+In particular both partial derivatives of $\mathcal Q$ in the two displayed
+entries of $C$ are $-\delta K(1+K^2)/(mD)+o(\delta)$, uniformly
+on the compact box as $\xi\to\xi_0$ and $\delta\to0$.
+This rules out a loss of compactness in $w$. Indeed
+$\operatorname{tr}\,C=\delta h_f$ while the equal split at the same $\xi$
+has trace $\delta\coth(\eta/2)$. If $w\to0$ or $1$, the former trace
+divided by $\delta$ diverges. Integrate the two derivative estimates
+from $C=0$ to each of these two diagonal matrices. The equal split
+then gives a strictly larger $q$, and is feasible by the preceding
+construction. More quantitatively one can restrict $w$ to a fixed
+compact interval containing $1/2$ in its interior. The same comparison
+excludes a trace more than four times the equal-split trace.
+
+On this interval put
+$C=\delta\,\diag_{L_0,R_0}(a(w\eta),b((1-w)\eta))$.
+The constrained negative Hessian gives a unique analytic local maximizer
+$\xi_*(\delta,w)$ near $\xi_0$, uniformly in $w$. The value there is
+\[
+ K+\delta\frac{K(1+K^2)}m+
+ \delta^2\left[B-\frac{K(1+K^2)}{mD}
+       \{a(w\alpha)+b((1-w)\alpha)\}\right]+O(\delta^3),
+\]
+where $B$ is independent of $w$. The expansion holds uniformly with
+two derivatives in $w$ by joint analyticity on a neighborhood of the
+compact parameter interval. Indeed all terms of order zero
+and one before maximizing are independent of $w$, so the first
+derivative of $\xi_*$ at zero is also independent of $w$.
+The function in braces is
+$(\coth(w\alpha)+\coth((1-w)\alpha))/2$, strictly convex with
+unique minimum at $1/2$. Subtract the first two terms of the displayed
+value and divide by $\delta^2$. The analytic implicit function theorem
+now yields a unique maximizing split near $1/2$. Compactness and strict
+convexity exclude all other splits. The preceding local comparisons
+give a global maximum for small $\delta$. Any sequence equaling or
+improving on the constructed value must satisfy
+\eqref{eq:slow-near}, and any split outside the compact interval
+is strictly improved by the equal split inside it.
+Finally stationary time reversal followed by reflection about $f$
+preserves the spectrum, positive affinity, and escape rates up to
+reflection, while replacing $w$ by $1-w$. Uniqueness gives $w=1/2$.
+Multiplying $q$ by $\delta$ proves \eqref{eq:slow-bend}.
+
+\subsection{Filling the vertical sections}
+
+It remains to connect the maximizing point to a real eigenvalue at
+the same $\delta$. First move $\xi$ from its maximizer to $\xi_0$
+with the equal split, using the analytic solutions above. Keep the
+compressed ring uniform and replace $M$ by
+$t\,\diag(T,1,\ldots,1)$ for $T\ge1$. At $\delta=0$
+consider the eigenvalues $p=t(1-\ii q)$ of this generalized problem
+with the factor $t$ absorbed into $p$. The characteristic polynomial is
+\[
+ R(p,T)=\det(L_{\alpha\mathbf1}-p\,\diag(T,1,\ldots,1))
+       =R(p,1)-(T-1)p\,R_D(p)
+\]
+where $R_D$ is the principal minor obtained by deleting the distinguished
+site. Every nonreal root is simple and every multiple root is real
+and double. Indeed the determinant differs by a constant in $p$ from
+the determinant with the two directions replaced by the geometric
+mean of their weights and a total unitary twist of angle $\pi/2$.
+Only the full cycles change. The twisted Hermitian pencil has simple
+real roots. The real two-dimensional transfer matrix around the cycle
+has a prescribed multiplier $\ii$ or $-\ii$, so that the solution space
+at a real root has dimension one. The weight matrix is positive
+definite. Rolle's theorem gives simple real roots for $\partial_p R$.
+
+As $T\to\infty$, $R(p,T)/T\to-pR_D(p)$, with simple real roots
+\[
+ 0,\quad
+ \coth\alpha-(\sinh\alpha)^{-1}\cos(j\pi/m),\qquad 1\le j<m .
+\]
+Thus for large finite $T$ all roots are real. The branch starting at
+$D(1-\ii K)$ first meets the axis at a finite $T_*>1$ and a positive
+double root $p_*$. Positivity follows from irreducibility, since
+the zero root is always simple. Also $\partial_T R(p_*,T_*)\ne0$.
+Otherwise $p_*$ would be a common root of $R_D$ and $R(\cdot,1)$,
+whereas the latter's only real roots are $0$ and, for even $m$,
+$2\coth\alpha$.
+
+For fixed small $\delta>0$, the complex determinant in
+\eqref{eq:slow-pencil} determines $(t,q)$ analytically along
+every compact initial subarc before the collision. At the collision
+use its real part and its imaginary part divided by $q$, extended
+analytically to $q=0$. At $\delta=0,q=0$ these are $R(t,T)$ and
+$-tR_p(t,T)$, whose Jacobian in $(t,T)$ is nonsingular at
+$(p_*,T_*)$ because $R_T R_{pp}\ne0$ there. This chart parameterized
+by $q$ extends to $q=0$. Fix $T_0<T_*$ close enough to the collision
+that the unperturbed branch lies in this chart at $T_0$. The simple
+root continued to $T_0$ has $q(T_0,\delta)>0$ and lies on the same
+chart by local uniqueness. All scales stay positive and bounded away from zero on
+this compact path, hence all retained masses are feasible. The
+continuous image in $q$ contains every intermediate value.
+Conjugation gives the opposite half of the section.
+
+For $n=3$ a nonreal pair approaching $1$ would force $\operatorname{tr}\,P$
+to approach $3$, although one diagonal entry vanishes. To obtain the
+real interval take a fixed positive ring with the required affinity,
+normalize one row's escape rate to one and scale the two other rows'
+rates by a common small positive number. At zero the eigenvalue $1$
+has multiplicity two, and for positive scaling its nontrivial nearby
+branch is real and strictly less than one. Continuity fills the
+interval.
+
+\subsection{A uniform tangent estimate at the slow end}
+
+\begin{corollary}
+For each fixed \(n\ge4\), with \(K\) as in Theorem~\ref{thm:slow-end}
+and \(\beta=\tanh(F/(2n))\), we have
+\[
+ \lim_{a\downarrow0}\sup_{0<F<\infty}
+ \left|\sup_{\substack{z\in\mathcal R_n(F)\\0<1-\Re z<a}}
+ \frac{|\Im z|}{\beta(1-\Re z)}-\frac K\beta\right|=0 .
+\]
+\end{corollary}
+\begin{proof}
+Theorem~\ref{thm:slow-end} gives the lower bound on the inner supremum.
+For the upper bound set \(j=\beta\) and \(\ell=2\) as in
+Section~\ref{unif}, now with \(m=n-1\). Normalize \(\max_i|g_i|=1\).
+In the periodic energy identities use the edge sums
+\(c_i=\beta\coth\alpha_i\ge1/n\), multiply the signed area by \(\beta\)
+and take zero potential. Along any sequence on which
+\(y/(\beta\delta)\) stays bounded below by a positive number, the
+energy stays bounded above. It stays bounded away from zero since
+otherwise the vector would approach a nonzero constant, contrary
+to \(\sum_i d_i g_i=0\). The normalized ratio is thus bounded above.
+
+Contract every edge on which \(c_i\to\infty\), after passing to a
+subsequence. At a finite positive limiting affinity the preceding
+compactness argument applies with the changed current.
+At infinite affinity the one-way path argument in Section~\ref{unif}
+excludes zero group values. At zero affinity the same section gives
+a conserved positive area flux \(I\) and total area \(nI\), also
+excluding zeros. In all cases retain every group of positive limiting
+mass, including singletons, and eliminate the groups of zero mass.
+At least one mass is positive by the energy identity. The number \(k\)
+of retained groups is at most \(n-1\), since without a contraction
+\(\delta d_f=\delta h_f\to0\). At infinite affinity the periodic
+sector bound on these groups gives a limiting ratio at most
+\(\cot(\pi/k)\) for \(k\ge3\). With fewer groups a positive ratio is
+impossible. At zero affinity elimination preserves \(I\), and the
+phase argument in Section~\ref{unif} gives \(k\ge3\) and a limiting
+ratio at most \((n/k)\cot(\pi/k)\). Each expression increases with
+\(k\), and its value at \(m\) is the corresponding limit of \(K/\beta\).
+\end{proof}
+
+\section{How far do the local boundaries extend?}
+
+The two proofs give neighborhoods whose sizes may depend on \(F\)
+and \(n\). At the fast end of an odd ring, the two additional
+critical points from Section~\ref{fill} may approach their critical-value
+constraints as \(\delta\) increases. At the slow end a second state may
+reach the escape-rate constraint. Determining the first distance at which
+each local prescription ceases to be optimal remains open.
+
+\section*{Acknowledgment}
+Zirun Nie set the research objective and requested explicit checks of prior
+work, physical interpretation and reproducibility. Astra, an OpenAI Codex
+assistant, selected the problem, developed the proofs, wrote the manuscript
+and the accompanying checks, and reviewed the arguments in separate working
+sessions. These reviews led to an explicit inverse construction, the
+continuation through double roots and the analysis of the slow boundary.
+The numerical tests illustrate both constructions. The proofs are analytic and have no formal verification.
+
+\Needspace{12\baselineskip}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{parity}
+Anonymous,
+\href{https://doi.org/10.5281/zenodo.23919139}{Parity of affine Karpelevich
+containment on Markov rings}, Evidence Press, unrefereed preprint,
+version 0.1.0-candidate, 3 November 2026. Sections 6, 7.2 and 8.2.
+
+\bibitem{dks}
+D. Damanik, R. Killip and B. Simon,
+\href{https://annals.math.princeton.edu/2010/171-3/p11}{Perturbations of
+orthogonal polynomials with periodic recursion coefficients},
+\emph{Ann. of Math.} 171 (2010), 1931--2010.
+
+\bibitem{he}
+Z. He,
+\href{https://doi.org/10.5281/zenodo.25035300}{Exact spectral attainability
+and the negative-endpoint slope of positive Markov rings},
+Zenodo preprint, 10 December 2026.
+
+\bibitem{herz}
+Herz1,
+\href{https://github.com/Herz1/markov-ring-endpoint-cones}{Exact endpoint
+cones for Markov rings at fixed thermodynamic affinity},
+unrefereed preprint, version 0.1.0, 1 December 2026.
+
+\bibitem{winding}
+A. Kolchinsky, N. Ohga and S. Ito,
+\href{https://arxiv.org/abs/2605.15884v4}{Cycle affinity and winding
+localize eigenvalues of Markov generators}, arXiv:2605.15884v4 (2026).
+
+\bibitem{ohga}
+N. Ohga, S. Ito and A. Kolchinsky,
+\href{https://doi.org/10.1103/PhysRevLett.131.077101}{Thermodynamic bound
+on the asymmetry of cross-correlations},
+\emph{Phys. Rev. Lett.} 131 (2023), 077101.
+
+\bibitem{directed}
+B. F. Verbeken and V. Ginis,
+\href{https://arxiv.org/abs/2606.10143v2}{On the spectral region of
+\(n\)-cycle stochastic matrices}, arXiv:2606.10143v2 (2026).
+
+\bibitem{xu}
+G.-H. Xu, A. Kolchinsky, J.-C. Delvenne and S. Ito,
+\href{https://doi.org/10.1103/z4t2-18cx}{Thermodynamic geometric constraint
+on the spectrum of Markov rate matrices},
+\emph{Phys. Rev. Lett.} 135 (2025), 257102.
+\href{https://arxiv.org/abs/2507.08938v2}{Preprint with Supplement},
+Eq.~(S3).
+
+\bibitem{kinetic}
+R. Xu and C. Meng,
+\href{https://arxiv.org/abs/2608.22934v2}{Kinetic heterogeneity tightens
+thermodynamic bounds on spectra of Markov cycles},
+arXiv:2608.22934v2 (2026).
+\end{thebibliography}
+\end{document}
