@@ -46,7 +46,7 @@ one state has maximal escape rate, and its two incident edges share
 their stationary affinity equally. Both tangent estimates are uniform in
 the driving strength.
 
-\section{Two limits of the relaxation spectrum}
+\section{Spectral boundaries for bidirectional Markov rings}
 
 Take five states on a ring. The rate of leaving any state is at most \(r\).
 A generator eigenvalue \(-\Gamma+\ii\omega\) describes an exponential factor
@@ -226,7 +226,7 @@ The nontrivial roots satisfy
 \(z^2+z+[(1-u)v+u(1-v)]/2=0\), so one approaches \(-1\) as
 \(u\downarrow0\).
 
-\section{What a large slope forces}\label{clusters}
+\section{Consequences of a large spectral slope}\label{clusters}
 
 \subsection{Current coordinates}
 Let \(\pi\) be the stationary probability vector of \(P\). The stationary
@@ -441,7 +441,7 @@ For even \(n\) each cluster is a pair. For odd \(n\) there is either one
 singleton or one cluster of size three. The argument placed no restriction
 on the ratio of the two diverging conductances in a three-state cluster.
 
-\section{Why the boundary has equal escape rates}\label{remove}
+\section{Equality of escape rates on the boundary}\label{remove}
 
 We first record spectral convergence along the sequences in
 Proposition~\ref{rigidity}. Use \(t\in[0,1]\) to replace \(v_i\) by
@@ -1301,7 +1301,7 @@ ratio at most \((n/k)\cot(\pi/k)\). Each expression increases with
 \(k\), and its value at \(m\) is the corresponding limit of \(K/\beta\).
 \end{proof}
 
-\section{How far do the local boundaries extend?}
+\section{Range of the local boundary descriptions}
 
 The two proofs give neighborhoods whose sizes may depend on \(F\)
 and \(n\). At the fast end of an odd ring, the two additional
@@ -1311,15 +1311,8 @@ reach the escape-rate constraint. Determining the first distance at which
 each local prescription ceases to be optimal remains open.
 
 \section*{Acknowledgment}
-Zirun Nie set the research objective and requested explicit checks of prior
-work, physical interpretation and reproducibility. Astra, an OpenAI Codex
-assistant, selected the problem, developed the proofs, wrote the manuscript
-and the accompanying checks, and reviewed the arguments in separate working
-sessions. These reviews led to an explicit inverse construction, the
-continuation through double roots and the analysis of the slow boundary.
-The numerical tests illustrate both constructions. The proofs are analytic and have no formal verification.
+I set the research objective and requested explicit checks of prior work, physical interpretation and reproducibility. Astra, an AI assistant from OpenAI, selected the problem, developed the proofs, wrote the manuscript and the accompanying checks, and reviewed the arguments in separate working sessions. These reviews led to an explicit inverse construction, the continuation through double roots and the analysis of the slow boundary. The numerical tests illustrate both constructions. The proofs are analytic and have no formal verification. \Needspace{12\baselineskip}
 
-\Needspace{12\baselineskip}
 \begin{thebibliography}{99}
 \raggedright
 \bibitem{parity}
