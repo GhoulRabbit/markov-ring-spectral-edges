@@ -38,7 +38,7 @@ pre{font-size:.8rem;white-space:pre-wrap;overflow-wrap:anywhere;padding:1rem;bac
 <a href="https://github.com/GhoulRabbit/markov-ring-spectral-edges">Repository</a>
 </nav>
 
-<h2>How fast can a decaying mode oscillate?</h2>
+<h2>Oscillation bounds for decaying modes</h2><p>How fast can a decaying mode oscillate?</p>
 <p>Consider a continuous-time Markov process with positive rates in both directions around an <i>n</i>-state ring. Fix its cycle affinity <i>F</i> &gt; 0 and largest escape rate <i>r</i>. A mode with generator eigenvalue −Γ + iω decays at rate Γ and oscillates at angular frequency ω. What frequencies can occur for a given Γ near 0 or 2<i>r</i>?</p>
 <p>With rates measured in units of <i>r</i>, the possible signed frequencies near either endpoint form a closed interval [−<i>Y</i>(δ), <i>Y</i>(δ)] at every sufficiently small positive inward distance δ. The boundary is real analytic and has the expansion</p>
 <p class="math"><i>Y</i>(δ) = <i>K</i>δ + <i>cK</i>(1 + <i>K</i>²)δ² + <i>O</i>(δ³).</p>
@@ -46,14 +46,14 @@ pre{font-size:.8rem;white-space:pre-wrap;overflow-wrap:anywhere;padding:1rem;bac
 <p><strong>Slow end.</strong> Set δ = Γ/<i>r</i> and <i>m</i> = <i>n</i> − 1 ≥ 3. The slope is <i>K</i> = tanh(<i>F</i>/(2<i>m</i>)) cot(π/<i>m</i>). We obtain <i>c</i> = 1/<i>m</i>. The normalized maximizing ring is unique up to cyclic relabeling and orientation. Exactly one state has maximum escape rate and its two incident edges have equal stationary affinity increments.</p>
 <p>We also prove normalized tangent estimates uniform in all positive affinities. The local intervals themselves may depend on affinity and dimension.</p>
 
-<h2>Where the question arose</h2>
+<h2>Origin of the problem</h2>
 <p><a href="https://arxiv.org/abs/2507.08938v2">Xu, Kolchinsky, Delvenne and Ito, Supplement (S3)</a> proposed an affine spectral region. <a href="https://doi.org/10.5281/zenodo.23919139">Parity of affine Karpelevich containment on Markov rings, §§7.2 and 8.2</a> asks for the optimal slope at the negative endpoint. <a href="https://github.com/Herz1/markov-ring-endpoint-cones">Herz1</a> determined both fixed-affinity tangent cones and identified curvature as an open direction. <a href="https://doi.org/10.5281/zenodo.25035300">Zixuan He</a> established the odd-ring slope and a general feasibility test. This paper determines the higher-dimensional sections at small fixed distances, including their curvature and equality cases.</p>
 
-<h2 lang="zh-Hans">固定亲和力的马尔可夫环，最快和最慢衰减附近能有多高的振荡频率？</h2>
+<h2 lang="zh-Hans">固定亲和力下马尔可夫环的振荡频率与衰减率</h2><p>固定亲和力的马尔可夫环，最快和最慢衰减附近能有多高的振荡频率？</p>
 <p lang="zh-Hans">给定热力学亲和力与最大逃逸率，本文求出双向马尔可夫环谱区两端的完整局部截面、解析边界和二阶系数。快端取等要求所有状态的逃逸率相同。慢端取等时有且仅有一个状态达到最大逃逸率，它两侧的稳态亲和力增量相等。文中也给出了对全部正亲和力一致的归一化切线估计。</p>
 
 <h2>Reproducibility</h2>
-<p>The <a href="README.md">reproduction notes</a> describe exact rational identities and high-precision tests of both constructions. The proofs are analytic. The finite checks and the role of Astra are documented separately from the mathematical claims.</p>
+<p>The <a href="README.md">reproduction notes</a> describe exact rational identities and high-precision tests of both constructions. The proofs are analytic. The paper documents the finite checks and the contributions of Astra, an AI assistant from OpenAI.</p>
 <h2>Citation</h2>
 <pre>@misc{nie2026markovrings,
   author = {Nie, Zirun},

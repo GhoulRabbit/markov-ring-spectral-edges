@@ -4,7 +4,9 @@
 
 [Paper (PDF)](paper.pdf) · [TeX source](paper.tex) · [Reproduction program](verify.py) · [Recorded output](verification.txt) · [Citation](CITATION.cff)
 
-### Which frequencies can accompany very fast or very slow relaxation?
+### Frequencies at extremal relaxation rates
+
+Which frequencies can accompany very fast or very slow relaxation?
 
 Let a continuous-time Markov process jump both ways around an $n$-cycle. Fix the positive cycle affinity $F$ and write $r$ for the largest escape rate. A generator eigenvalue $-\Gamma+i\omega$ gives a decay rate $\Gamma$ and an angular frequency $\omega$. The normalized stochastic matrix $P=I+Q/r$ has at least one zero diagonal entry.
 
@@ -31,7 +33,7 @@ The new results concern exact local sections in higher dimensions, the second-or
 
 **中文问题入口**　固定热力学亲和力和最大逃逸率，双向马尔可夫环在最快、最慢衰减附近能产生多高的振荡频率？本文给出谱区两端每条局部竖直截面的完整范围、二阶系数和达到边界的速率条件，并证明适当归一化后的切线估计在所有正亲和力上一致成立。
 
-### Reproduce the diagnostics
+### Reproduction of the diagnostics
 
 Use a clean Python 3.12 environment. Install the single dependency and run the standalone program.
 
@@ -47,7 +49,7 @@ The program requires no network or data files at run time. The expected output i
 - At 95 digits, 18 families at two scales test every holding derivative. They include separate singletons and three-state clusters with unequal internal scales.
 - At 75 digits, 108 slow rings cover $4\le n\le12$, $F=0.05,\log 3,40$ and four regular or singular divisions of the incident affinity. The compressed data are uniform. The tests compare the reduced equation with the original determinant and measure the third-order penalty of an unequal division while keeping those data fixed.
 
-The analytic proofs establish the optimization, equality cases and uniform limits. The finite checks illustrate constructions and local identities. No formal proof assistant was used. The paper records the role of Astra in problem selection, derivation, checking and writing.
+The analytic proofs establish the optimization, equality cases and uniform limits. The finite checks illustrate constructions and local identities. No formal proof assistant was used. The paper records the role of Astra, an AI assistant from OpenAI, in problem selection, derivation, verification and writing.
 
 To build the paper, install XeLaTeX, Times New Roman and TeX Gyre Termes Math. Run `xelatex -no-shell-escape paper.tex` twice.
 
